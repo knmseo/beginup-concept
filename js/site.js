@@ -7,6 +7,32 @@ ham.onclick=e=>{e.stopPropagation();menu(!nav.classList.contains('open'))};
 document.addEventListener('click',e=>{if(!nav.contains(e.target))menu(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
 
+// the sun looks at the pointer
+const looks=$$('.sun .look'),calm=matchMedia('(prefers-reduced-motion: reduce)');
+if(looks.length)addEventListener('pointermove',e=>{
+  if(calm.matches||e.pointerType==='touch')return;
+  looks.forEach(l=>{const b=l.ownerSVGElement.getBoundingClientRect(),x=e.clientX-b.left-b.width/2,y=e.clientY-b.top-b.height/3,d=Math.hypot(x,y)||1,k=Math.min(6,d/30);
+    l.style.transform=`translate(${x/d*k-4}px,${y/d*k+5}px)`});
+});
+
+// home: each stage lifts the sun and points to a page
+const dock=$('.dock');
+if(dock){
+  const dots=$$('.dot',dock),lines=$$('.stage>div'),go=[$('.go',dock),$('.bar .btn')];
+  let at=2;
+  const set=i=>{at=(i+dots.length)%dots.length;
+    $('.frame').dataset.stage=at;
+    dots.forEach((d,n)=>d.setAttribute('aria-pressed',n===at));
+    lines.forEach((l,n)=>l.classList.toggle('on',n===at));
+    go.forEach(a=>{a.href=dots[at].dataset.href;a.textContent=dots[at].dataset.cta})};
+  dots.forEach((d,i)=>d.onclick=()=>set(i));
+  $$('[data-go]',dock).forEach(b=>b.onclick=()=>set(at+ +b.dataset.go));
+  addEventListener('keydown',e=>{
+    if(scrollY>innerHeight/2||e.target.closest('[data-tabs],input,textarea'))return;
+    if(e.key==='ArrowRight')set(at+1);if(e.key==='ArrowLeft')set(at-1)});
+  set(2);
+}
+
 // tab groups: [data-tabs="id"] buttons switch children of #id
 $$('[data-tabs]').forEach(g=>{
   const btns=$$('button',g),panels=[...document.getElementById(g.dataset.tabs).children];
