@@ -60,7 +60,7 @@ ul{list-style:none}
 .dock .go{min-width:168px;min-height:52px}
 
 /* header */
-.hd{position:sticky;top:0;z-index:20}
+.hd{position:sticky;top:0;z-index:20;margin-bottom:-1px}
 .hd .wrap{display:flex;align-items:center;height:72px;gap:24px}
 .logo{display:flex;align-items:center;font-size:27px;flex:1}
 .nav{display:flex;gap:28px}
