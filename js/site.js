@@ -7,21 +7,13 @@ ham.onclick=e=>{e.stopPropagation();menu(!nav.classList.contains('open'))};
 document.addEventListener('click',e=>{if(!nav.contains(e.target))menu(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
 
-// the sun looks at the pointer
-const looks=$$('.sun .look'),calm=matchMedia('(prefers-reduced-motion: reduce)');
-if(looks.length)addEventListener('pointermove',e=>{
-  if(calm.matches||e.pointerType==='touch')return;
-  looks.forEach(l=>{const b=l.ownerSVGElement.getBoundingClientRect(),x=e.clientX-b.left-b.width/2,y=e.clientY-b.top-b.height/3,d=Math.hypot(x,y)||1,k=Math.min(6,d/30);
-    l.style.transform=`translate(${x/d*k-4}px,${y/d*k+5}px)`});
-});
-
 // home: each stage lifts the sun and points to a page
 const dock=$('.dock');
 if(dock){
   const dots=$$('.dot',dock),lines=$$('.stage>div'),go=[$('.go',dock),$('.bar .btn')];
   let at=2;
   const set=i=>{at=(i+dots.length)%dots.length;
-    $('.frame').dataset.stage=at;
+    $('.top').dataset.stage=at;
     dots.forEach((d,n)=>d.setAttribute('aria-pressed',n===at));
     lines.forEach((l,n)=>l.classList.toggle('on',n===at));
     go.forEach(a=>{a.href=dots[at].dataset.href;a.textContent=dots[at].dataset.cta})};
@@ -77,7 +69,7 @@ if(list){
   const draw=()=>{
     const m=G.filter(g=>(f.r==='전체'||g[1]===f.r||g[1]==='전국')&&(f.s==='전체'||g[2]===f.s)&&(f.k==='전체'||g[3]===f.k)).sort((a,b)=>a[5]-b[5]);
     $('#n').textContent=m.length;
-    list.innerHTML=m.map(g=>`<details class="gr"><summary><b>${g[0]}</b><span>${g[4]}</span><span class="num">D-${g[5]}</span></summary><p>${g[1]} · ${g[2]} · ${g[3]}<br>${g[6]}</p></details>`).join('')||'<p class="sub" style="padding:28px 0;border-top:1px solid var(--line)">맞는 공고가 없습니다. 조건을 하나 풀어 보세요.</p>';
+    list.innerHTML=m.map(g=>`<details class="gr"><summary><b>${g[0]}</b><span>${g[4]}</span><span class="num">D-${g[5]}</span></summary><p>${g[1]} · ${g[2]} · ${g[3]}<br>${g[6]}</p></details>`).join('')||'<p class="empty" style="padding:28px 0">맞는 공고가 없습니다. 조건을 하나 풀어 보세요.</p>';
   };
   $$('.chip').forEach(c=>c.onclick=()=>{
     $$('.chip',c.parentNode).forEach(x=>x.setAttribute('aria-pressed',x===c));
