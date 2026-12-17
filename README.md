@@ -1,6 +1,6 @@
 # beginup-concept
 
-Sunrise brand, four colours only: dawn, night, haze, day. Each `section.b` takes one of those as a class, which sets every colour inside it.
+Four parts brand: cobalt, coral, mustard, ink on paper. Each section takes one of those as a class, which sets every colour inside it. The B is the four sections of a business plan. `.box` adds corner handles.
 
 Unofficial design concept for a grant-writing service site. Not affiliated with begin-up.com or its operator.
 Companies, grants and scores shown on screen are fictional. Buttons for real actions link to the official site.

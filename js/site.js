@@ -7,22 +7,18 @@ ham.onclick=e=>{e.stopPropagation();menu(!nav.classList.contains('open'))};
 document.addEventListener('click',e=>{if(!nav.contains(e.target))menu(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
 
-// home: each stage lifts the sun and points to a page
-const dock=$('.dock');
-if(dock){
-  const dots=$$('.dot',dock),lines=$$('.stage>div'),go=[$('.go',dock),$('.bar .btn')];
-  let at=2;
-  const set=i=>{at=(i+dots.length)%dots.length;
-    $('.top').dataset.stage=at;
-    dots.forEach((d,n)=>d.setAttribute('aria-pressed',n===at));
-    lines.forEach((l,n)=>l.classList.toggle('on',n===at));
-    go.forEach(a=>{a.href=dots[at].dataset.href;a.textContent=dots[at].dataset.cta})};
-  dots.forEach((d,i)=>d.onclick=()=>set(i));
-  $$('[data-go]',dock).forEach(b=>b.onclick=()=>set(at+ +b.dataset.go));
-  addEventListener('keydown',e=>{
-    if(scrollY>innerHeight/2||e.target.closest('[data-tabs],input,textarea'))return;
-    if(e.key==='ArrowRight')set(at+1);if(e.key==='ArrowLeft')set(at-1)});
-  set(2);
+// home: four answers build the B
+const bee=$('.bee');
+if(bee){
+  const pcs=$$('.pc'),tls=$$('.tl'),say=$$('.say>div');
+  const toggle=i=>{
+    const on=tls[i].getAttribute('aria-pressed')!=='true';
+    tls[i].setAttribute('aria-pressed',on);pcs[i].classList.toggle('in',on);
+    const n=tls.filter(t=>t.getAttribute('aria-pressed')==='true').length,show=n===4?5:on?i+1:n?null:0;
+    if(show!==null)say.forEach((d,k)=>d.classList.toggle('on',k===show));
+    bee.classList.toggle('done',n===4);
+  };
+  [...pcs,...tls].forEach(b=>b.onclick=()=>toggle(+b.dataset.i));
 }
 
 // tab groups: [data-tabs="id"] buttons switch children of #id
