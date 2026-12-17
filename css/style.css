@@ -24,6 +24,8 @@ ul{list-style:none}
 .num{font-variant-numeric:tabular-nums}
 .canvas{border-radius:var(--r);overflow:clip}
 .b{padding:var(--pad-y) var(--gut)}
+/* overlap by a pixel so no hairline shows between blocks */
+main>*+*{margin-top:-1px}
 .duo{display:grid;grid-template-columns:1fr 1fr}
 .duo .b{padding:clamp(40px,5vw,80px) var(--gut)}
 .sub{color:var(--sub)}
