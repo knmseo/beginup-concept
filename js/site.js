@@ -7,18 +7,26 @@ ham.onclick=e=>{e.stopPropagation();menu(!nav.classList.contains('open'))};
 document.addEventListener('click',e=>{if(!nav.contains(e.target))menu(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
 
-// home: four answers build the B
+// home hero: each piece of the B moves outward as the mouse comes near it
 const bee=$('.bee');
-if(bee){
-  const pcs=$$('.pc'),tls=$$('.tl'),say=$$('.say>div');
-  const toggle=i=>{
-    const on=tls[i].getAttribute('aria-pressed')!=='true';
-    tls[i].setAttribute('aria-pressed',on);pcs[i].classList.toggle('in',on);
-    const n=tls.filter(t=>t.getAttribute('aria-pressed')==='true').length,show=n===4?5:on?i+1:n?null:0;
-    if(show!==null)say.forEach((d,k)=>d.classList.toggle('on',k===show));
-    bee.classList.toggle('done',n===4);
+if(bee&&matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches){
+  const hero=$('.top'),out=[[-1,-1],[1,-1],[-1,1],[1,1]];
+  const p=$$('.pc').map((el,i)=>({el,x:out[i][0],y:out[i][1],now:0,to:0}));
+  let raf=0;
+  const step=()=>{
+    let busy=false;
+    p.forEach(q=>{q.now+=(q.to-q.now)*.14;if(Math.abs(q.to-q.now)>.001)busy=true;else q.now=q.to;
+      q.el.style.transform=q.now?`translate(${q.x*q.now*34}%,${q.y*q.now*12}%)`:''});
+    raf=busy?requestAnimationFrame(step):0;
   };
-  [...pcs,...tls].forEach(b=>b.onclick=()=>toggle(+b.dataset.i));
+  const run=()=>{if(!raf)raf=requestAnimationFrame(step)};
+  hero.addEventListener('pointermove',e=>{
+    const b=bee.getBoundingClientRect(),s=b.width;
+    p.forEach(q=>{const cx=b.left+s*(.5+q.x*.25),cy=b.top+s*(.5+q.y*.25),d=Math.hypot(e.clientX-cx,e.clientY-cy);
+      q.to=Math.exp(-Math.pow(d/(s*.62),2))});
+    run();
+  });
+  hero.addEventListener('pointerleave',()=>{p.forEach(q=>q.to=0);run()});
 }
 
 // tab groups: [data-tabs="id"] buttons switch children of #id
