@@ -49,6 +49,11 @@ ul{list-style:none}
 .nav{display:flex;gap:30px}
 .nav a{padding:10px 0;font-weight:600}
 .nav a:hover,.nav a[aria-current]{background:linear-gradient(currentColor,currentColor) 0 calc(100% - 6px)/100% 3px no-repeat}
+/* one underline that slides between items; without JS the rule above still marks them */
+.nav{position:relative}
+.nav.live a:hover,.nav.live a[aria-current]{background:none}
+.nav .ul{position:absolute;left:0;bottom:6px;height:3px;width:1px;background:currentColor;transform-origin:0 0;opacity:0;pointer-events:none}
+.nav .ul.move{transition:transform .32s cubic-bezier(.3,.8,.3,1),opacity .18s}
 .hd .end{flex:1;display:flex;justify-content:flex-end}
 .btn{--bg:var(--mustard);display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;background:var(--bg);color:var(--ink);font-weight:700;font-size:15px;white-space:nowrap;transition:background-color .15s}
 .hd .btn{--edge:var(--ink)}
@@ -134,6 +139,52 @@ svg.g .a{stroke:var(--mark);stroke-width:6}svg.g path.a[d$="z"]{fill:var(--mark)
 .plan ul{margin-top:24px}
 .price{font-size:24px;font-weight:800;letter-spacing:-.04em;margin-top:18px}
 
+/* hover: each drawing does what its card says */
+.cell svg *{transform-box:view-box}
+.find .x1,.find .x2,.find .keep,.check path,.bx{transition:transform .35s cubic-bezier(.2,.9,.3,1),opacity .2s,fill .2s}
+.find .keep{transform-origin:110px 88px}
+.find:is(:hover,:focus-visible) :is(.x1,.x2){opacity:0}
+.find:is(:hover,:focus-visible) .x1{transform:translateY(-8px)}
+.find:is(:hover,:focus-visible) .keep{transform:translateY(-14px) scale(1.5)}
+.write:is(:hover,:focus-visible) .bx{fill:var(--white)}
+.write .b2{transition-delay:.08s}.write .b3{transition-delay:.16s}
+.wr{stroke-dasharray:1}
+.write:is(:hover,:focus-visible) .wr{animation:write .32s ease-out backwards}
+.write .w1{animation-delay:.1s!important}.write .w2{animation-delay:.26s!important}.write .w3{animation-delay:.42s!important}.write .w4{animation-delay:.58s!important}.write .w5{animation-delay:.74s!important}
+@keyframes write{from{stroke-dashoffset:1;opacity:0}1%{opacity:1}to{stroke-dashoffset:0}}
+.check:is(:hover,:focus-visible) .c1{transform:translateY(8px);fill:var(--mustard)}
+.check:is(:hover,:focus-visible) .c2{transform:translate(-24px,20px);stroke:var(--ink)!important;stroke-width:3.2!important}
+.check:is(:hover,:focus-visible) .c3{fill:var(--coral)}
+.check:is(:hover,:focus-visible) .c4{fill:var(--ink)}
+
+/* loading: page, list, draft, button */
+.ld{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:var(--cobalt);transition:opacity .22s,visibility 0s .22s;animation:gone 0s 6s forwards}
+.ld>div{position:relative;width:132px;height:132px}
+.ld i{box-shadow:0 0 0 .6px var(--c);background:var(--c);position:absolute;width:50%;height:50%;opacity:0;transition:transform .26s cubic-bezier(.2,.9,.3,1),opacity .12s}
+.ld i:nth-child(1){left:0;top:0;--c:var(--white);transform:translate(-60%,-30%)}
+.ld i:nth-child(2){left:50%;top:0;--c:var(--coral);border-radius:0 50% 50% 0;transform:translate(60%,-30%)}
+.ld i:nth-child(3){left:0;top:50%;--c:var(--mustard);transform:translate(-60%,30%)}
+.ld i:nth-child(4){left:50%;top:50%;--c:var(--ink);border-radius:0 50% 50% 0;transform:translate(60%,30%)}
+.ld i.in{opacity:1;transform:none}
+.ready .ld{opacity:0;visibility:hidden}
+.seen:not(.ready) .ld{animation:late 0s .3s backwards,gone 0s 6s forwards}
+@keyframes late{from{visibility:hidden;opacity:0}to{visibility:visible;opacity:1}}
+@keyframes gone{to{visibility:hidden;opacity:0}}
+@keyframes pulse{50%{opacity:.45}}
+.sk{display:grid;grid-template-columns:minmax(0,1fr) 130px 64px;gap:20px;align-items:center;height:70px;border-top:1px solid var(--line);animation:pulse 1.1s infinite}
+.sk i{height:18px;background:rgba(21,21,26,.14);border-radius:var(--round)}
+.sk i:first-child{width:var(--w)}.sk i:last-child{width:40px;justify-self:end}
+.busy .on .draft{position:relative}
+.busy .on .draft::after{content:"쓰는 중";position:absolute;right:24px;top:24px;font-size:14px;font-weight:700}
+.busy .on .draft :is(b,p,td){color:transparent}
+.busy .on .draft b{width:34%;background:linear-gradient(var(--paper),var(--paper)) 0 50%/100% 16px no-repeat}
+.busy .on .draft p{background:repeating-linear-gradient(transparent 0 6px,var(--paper) 6px 20px,transparent 20px 26.25px);animation:pulse 1.1s infinite}
+.going{color:transparent!important;pointer-events:none}
+.going::before{content:"";position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;
+  --d:linear-gradient(var(--dot,var(--ink)),var(--dot,var(--ink)));background:var(--d) 0 0,var(--d) 100% 0,var(--d) 0 100%,var(--d) 100% 100%;background-repeat:no-repeat;background-size:10px 10px;animation:four 1s steps(1) infinite}
+.going.ink,.going.cobalt{--dot:var(--white)}
+@keyframes four{0%{background-size:10px 10px,0 0,0 0,0 0}25%{background-size:10px 10px,10px 10px,0 0,0 0}50%{background-size:10px 10px,10px 10px,10px 10px,0 0}75%{background-size:10px 10px}}
+
 /* rows and lists */
 .rows>*{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:8px 32px;padding:24px 0;border-top:1px solid var(--line);align-items:baseline}
 .rows p{color:var(--sub);margin:0}
@@ -216,6 +267,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 24px}footer nav a{padding:6px 0}f
   body{padding-bottom:88px}
   .hd .wrap{height:64px}.hd .btn{display:none}.ham{display:grid}.logo{font-size:24px}.mk{width:26px;height:26px}
   .nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--bg);flex-direction:column;gap:0;padding:4px var(--gut) 24px;border-bottom:8px solid var(--mustard)}
+  .nav .ul{display:none}
   .nav.open{display:flex}.nav a{padding:15px 0;font-size:20px}.nav a+a{border-top:1px solid var(--line)}
   .nav a:hover,.nav a[aria-current]{background:none}.nav a[aria-current]{font-weight:900}
   .bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:15;background:var(--ink);padding:14px 22px calc(14px + env(safe-area-inset-bottom))}
@@ -233,9 +285,10 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 24px}footer nav a{padding:6px 0}f
 @media(max-width:640px){
   .win{grid-template-columns:minmax(0,1fr)}.pane.c{padding:24px 18px}.draft{padding:20px 18px}
   .gr summary{grid-template-columns:minmax(0,1fr) auto}.gr summary span:nth-child(2){grid-row:2}
+  .sk{grid-template-columns:minmax(0,1fr) 40px;height:102px}.sk i:nth-child(2){display:none}
   .res a{grid-template-columns:minmax(0,1fr) 24px}.res span:first-child{grid-column:1/-1;margin-bottom:-14px;font-size:15px}
   .tabs button{padding:0 20px 0 16px;font-size:16px}
   .opts button{padding:14px 18px;font-size:17px}
   .mock{padding:10px 20px}
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}.sk,.busy .draft p,.write .wr{animation:none!important}}
