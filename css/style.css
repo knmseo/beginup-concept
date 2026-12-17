@@ -39,7 +39,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--gap)}
 .nav{display:flex;gap:28px}
 .nav a{padding:10px 0;font-weight:500;color:var(--haze);transition:color .15s}
 .nav a:hover,.nav a[aria-current]{color:var(--day)}
-.nav a[aria-current]{box-shadow:0 3px var(--dawn)}
+.nav a[aria-current]{background:linear-gradient(var(--dawn),var(--dawn)) 0 100%/100% 3px no-repeat}
 .hd .end{flex:1;display:flex;justify-content:flex-end}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:999px;background:var(--dawn);color:var(--night);font-weight:700;font-size:15px;white-space:nowrap;transition:background-color .15s,color .15s}
 .btn:hover{background:var(--day)}
@@ -204,7 +204,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 24px}footer nav a{padding:6px 0}f
   .hd .wrap{height:60px}.hd .btn{display:none}.ham{display:grid}.logo{font-size:24px}
   .nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--night);flex-direction:column;gap:0;padding:8px var(--gut) 24px;border-bottom:6px solid var(--dawn)}
   .nav.open{display:flex}.nav a{padding:15px 0;font-size:20px;color:var(--day)}.nav a+a{border-top:1px solid rgba(255,201,168,.32)}
-  .nav a[aria-current]{box-shadow:none;color:var(--dawn);font-weight:700}
+  .nav a[aria-current]{background:none;color:var(--dawn);font-weight:700}
   .bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:15;background:var(--night);padding:12px 20px calc(12px + env(safe-area-inset-bottom))}
   .bar .btn{width:100%;min-height:50px}
   .act .btn{display:none}
